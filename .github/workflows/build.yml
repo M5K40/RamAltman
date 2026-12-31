@@ -1,0 +1,24 @@
+name: Windows build
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Core tests
+        run: |
+          gcc -Wall -Wextra tests/test_core.c src/core.c -o test_core.exe
+          ./test_core.exe
+        shell: bash
+      - name: Build
+        run: |
+          cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=MinSizeRel
+          cmake --build build -j 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rammon
+          path: |
+            build/rammon.exe
+            LICENSE-libcurl.txt

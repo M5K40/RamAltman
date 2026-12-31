@@ -1,0 +1,12 @@
+build/
+*.exe
+*.o
+*.tmp
+*.zip
+# local settings and reports
+config.txt
+state.bin
+outbox/
+sent/
+ram_report_*.txt
+__pycache__/
